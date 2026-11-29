@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Chargemap integration, created from the Gladys JavaScript template.
+- Chargemap account sign-in (e-mail and password) and reading of the charge history.
+- "Chargemap badge" device: energy, cost, duration and station of the last charging session, energy, spending and number of sessions of the current month and year.
+- "Test the connection and refresh" button in the Configuration screen.
+- User documentation in English, French, German and Spanish, and a cover drawn for the integration.
+
+### Changed
+
+- Catalog descriptions written in English, French, German and Spanish.
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- Demonstration code of the template: demo devices, Open-Meteo weather station, example scenes and widget.
 
 [Unreleased]: https://github.com/prohand/gladys-chargemap/commits/main

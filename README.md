@@ -1,8 +1,8 @@
 # Chargemap
 
-Sessions de recharge et dépenses du badge Chargemap
+Chargemap charging sessions and badge spending in [Gladys Assistant](https://gladysassistant.com): the last charging session (energy, cost, duration, station) and the energy, spending and number of sessions of the current month and year.
 
-_Intégration Chargemap pour Gladys Assistant._
+_Sessions de recharge et dépenses du badge Chargemap dans Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
@@ -13,6 +13,10 @@ An external integration for [Gladys Assistant](https://gladysassistant.com), bui
 From Gladys: **Integrations** → external integrations store → **Chargemap** → **Install**.
 
 User documentation: [English](docs/en.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Español](docs/es.md).
+
+## How it works
+
+Chargemap publishes no API for drivers. The integration signs in to the Chargemap account like the website does (Keycloak sign-in at `signin.chargemap.com`, see `src/chargemap.js`), reads the charge history of the user area, and sums it up (`src/sessions.js`) on the badge device (`src/devices/badge.js`). The history endpoint (`SESSIONS_PATH`) and the field names are the parts to adapt if Chargemap changes its website.
 
 ## Develop
 
