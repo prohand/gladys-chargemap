@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
 ### Added
 
 - First version of the Chargemap integration, created from the Gladys JavaScript template.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - Demonstration code of the template: demo devices, Open-Meteo weather station, example scenes and widget.
 
-[Unreleased]: https://github.com/prohand/gladys-chargemap/commits/main
+[Unreleased]: https://github.com/prohand/gladys-chargemap/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-chargemap/releases/tag/v1.1.0
