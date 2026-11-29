@@ -10,22 +10,27 @@
 // rest of the code never has to deal with `undefined`.
 // -----------------------------------------------------------------------------
 
+// Bounds of the refresh interval, in seconds (mirrors the manifest). The
+// history changes a few times a week: polling Chargemap more often than every
+// 15 minutes would only load its website.
+export const MIN_POLL_FREQUENCY = 900;
+export const MAX_POLL_FREQUENCY = 86400;
+
 // Defaults: they MUST stay consistent with the `default` values declared in the
 // `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
+  email: '',
+  password: '',
+  // Seconds between two reads of the charge history. Gladys polls at most
+  // once a minute: slower intervals are applied by skipping polls (see
   // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  poll_frequency: 3600,
 };
+
+function clamp(value, min, max, fallback) {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, value));
+}
 
 /**
  * Merge the user config with the defaults.
@@ -35,11 +40,19 @@ export function normalizeConfig(raw = {}) {
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    email: typeof raw.email === 'string' ? raw.email.trim() : DEFAULT_CONFIG.email,
+    password: typeof raw.password === 'string' ? raw.password : DEFAULT_CONFIG.password,
+    // Force the type: config may arrive as a string from a form.
+    poll_frequency: clamp(
+      Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
+      MIN_POLL_FREQUENCY,
+      MAX_POLL_FREQUENCY,
+      DEFAULT_CONFIG.poll_frequency,
+    ),
   };
+}
+
+/** Both credentials are filled in. */
+export function hasCredentials(config) {
+  return Boolean(config.email && config.password);
 }

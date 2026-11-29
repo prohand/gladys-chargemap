@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a3c"/>
+      <stop offset="1" stop-color="#0f3d4f"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ee6a8"/>
+      <stop offset="1" stop-color="#14c08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- soft map grid -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 120 C200 90 300 170 520 130 S760 90 800 110"/>
+    <path d="M0 420 C180 380 340 460 560 410 S740 380 800 400"/>
+    <path d="M140 0 C120 160 190 300 150 534"/>
+    <path d="M660 0 C700 140 620 330 680 534"/>
+  </g>
+
+  <!-- badge card -->
+  <g transform="translate(36 290) rotate(-8)">
+    <rect x="0" y="0" width="230" height="146" rx="18" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+    <rect x="22" y="26" width="44" height="34" rx="6" fill="#f5c84b"/>
+    <rect x="22" y="96" width="120" height="10" rx="5" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="22" y="116" width="76" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/>
+    <!-- contactless waves -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round">
+      <path d="M176 32 a18 18 0 0 1 0 30"/>
+      <path d="M190 22 a32 32 0 0 1 0 50"/>
+    </g>
+  </g>
+
+  <!-- map pin with a lightning bolt -->
+  <g transform="translate(120 84)">
+    <path d="M90 0 C40 0 0 40 0 90 C0 156 90 236 90 236 C90 236 180 156 180 90 C180 40 140 0 90 0 Z" fill="url(#mint)"/>
+    <circle cx="90" cy="88" r="56" fill="#0b2a3c"/>
+    <path d="M100 42 L64 98 H88 L78 136 L118 76 H93 Z" fill="#3ee6a8"/>
+  </g>
+
+  <!-- name -->
+  <text x="560" y="250" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#ffffff" text-anchor="middle">Chargemap</text>
+  <text x="565" y="298" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#3ee6a8" text-anchor="middle">Charging sessions &amp; badge spending</text>
+
+  <!-- small stat chips -->
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">
+    <rect x="440" y="340" width="112" height="46" rx="23" fill="#ffffff" fill-opacity="0.1"/>
+    <text x="496" y="371" fill="#ffffff">kWh</text>
+    <rect x="578" y="340" width="112" height="46" rx="23" fill="#ffffff" fill-opacity="0.1"/>
+    <text x="634" y="371" fill="#ffffff">€</text>
+  </g>
+
+  <text x="565" y="470" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#ffffff" fill-opacity="0.6" text-anchor="middle">Gladys Assistant</text>
+</svg>
