@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-30
+
 ### Added
 
 - Scene triggers: new Chargemap charging session (filter on the station), monthly spending reached (10 to 500 €), Chargemap connection lost (filter on the reason) and restored, with their scene variables.
@@ -49,6 +51,7 @@ the notes of the version's GitHub Release.
 
 - Demonstration code of the template: demo devices, Open-Meteo weather station, example scenes and widget.
 
-[Unreleased]: https://github.com/prohand/gladys-chargemap/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-chargemap/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/prohand/gladys-chargemap/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/prohand/gladys-chargemap/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/prohand/gladys-chargemap/releases/tag/v1.1.0
