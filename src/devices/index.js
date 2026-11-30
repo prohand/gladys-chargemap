@@ -47,8 +47,8 @@ export const RETRY_DELAY_MS = 5 * 60 * 1000;
  * declares that minute and the slower interval of the config is applied here
  * by skipping the polls in between.
  *
- * Resolves `true` when the device was read, `false` when the poll was
- * skipped. A read that throws rejects, and is retried after RETRY_DELAY_MS
+ * Resolves what the blueprint's onPoll resolved (or `true`) when the device
+ * was read, `false` when the poll was skipped. A read that throws rejects, and is retried after RETRY_DELAY_MS
  * (or the refresh interval, if shorter). `reset()` makes the next poll read
  * at once (new credentials, manual refresh).
  */
@@ -65,14 +65,15 @@ export function createPoller() {
       return false;
     }
     const interval = context.config.poll_frequency * 1000;
+    let result;
     try {
-      await blueprint.onPoll(gladys, context);
+      result = await blueprint.onPoll(gladys, context);
     } catch (err) {
       nextReads.set(device.external_id, now + Math.min(RETRY_DELAY_MS, interval));
       throw err;
     }
     nextReads.set(device.external_id, now + interval);
-    return true;
+    return result ?? true;
   }
   pollDevice.reset = () => nextReads.clear();
   return pollDevice;

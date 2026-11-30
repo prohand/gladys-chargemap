@@ -10,6 +10,22 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers: new Chargemap charging session (filter on the station), monthly spending reached (10 to 500 €), Chargemap connection lost (filter on the reason) and restored, with their scene variables.
+- Scene action "Refresh the Chargemap history": reads the history at once and hands the totals of the month or year and the last session over to the following actions.
+- "Chargemap badge" dashboard widget: spending, energy and sessions of the month or year, connection state, last session, refresh button and link to chargemap.com.
+- German and Spanish texts in the whole manifest (configuration, action, triggers, scene action, widget) and in the messages of the integration (connection status, action results).
+- "Scenes and dashboards" section in the four documentation files.
+
+### Changed
+
+- `SECURITY.md` names the Chargemap integration and links to the Security tab of its repository.
+
+### Fixed
+
+- A poll skipped during the 5-minute retry delay no longer reports the connection to Chargemap as restored.
+
 ## [1.2.0] - 2026-11-29
 
 - Maintenance release, no functional change.
