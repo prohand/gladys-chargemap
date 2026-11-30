@@ -1,12 +1,13 @@
-# Security policy
+# Security policy of the Chargemap integration for Gladys
 
 ## Reporting a vulnerability
 
 Please do **not** report a security problem in a public issue, pull request or
 forum post.
 
-Report it privately through GitHub instead: open the **Security** tab of this
-repository, then **Report a vulnerability**.
+Report it privately through GitHub instead: open the
+[Security tab](https://github.com/prohand/gladys-chargemap/security) of the
+`prohand/gladys-chargemap` repository, then **Report a vulnerability**.
 
 No such button? Private reporting is not enabled yet: open an issue that only
 asks the maintainers for a private contact, without any detail of the problem,
@@ -28,7 +29,9 @@ Gladys before reporting a problem.
 
 ## Scope
 
-In scope: the code of this repository and the Docker image it publishes.
+In scope: the code of this repository and the Docker image it publishes
+(`ghcr.io/prohand/gladys-chargemap`), including the handling of the Chargemap
+e-mail and password.
 
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),

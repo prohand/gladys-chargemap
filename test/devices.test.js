@@ -131,14 +131,14 @@ test('the poller reads at the refresh interval of the config', async (t) => {
   const device = { external_id: badge.deviceExternalId(fresh) };
   const hourly = { client: fakeClient(), config: normalizeConfig({ poll_frequency: 3600 }) };
 
-  assert.equal(await pollDevice(fresh, device, hourly), true, 'the first poll reads');
+  assert.ok(await pollDevice(fresh, device, hourly), 'the first poll reads');
   t.mock.timers.tick(59 * DEVICE_POLL_FREQUENCIES.EVERY_MINUTES - 50);
   assert.equal(await pollDevice(fresh, device, hourly), false, 'skipped before the hour');
   t.mock.timers.tick(DEVICE_POLL_FREQUENCIES.EVERY_MINUTES);
-  assert.equal(await pollDevice(fresh, device, hourly), true, 'read again at the hour');
+  assert.ok(await pollDevice(fresh, device, hourly), 'read again at the hour');
 
   pollDevice.reset();
-  assert.equal(await pollDevice(fresh, device, hourly), true, 'reset reads at once');
+  assert.ok(await pollDevice(fresh, device, hourly), 'reset reads at once');
 });
 
 test('the poller retries a failed read after the retry delay', async (t) => {
@@ -158,11 +158,8 @@ test('the poller retries a failed read after the retry delay', async (t) => {
   t.mock.timers.tick(DEVICE_POLL_FREQUENCIES.EVERY_MINUTES);
   assert.equal(await pollDevice(fresh, device, failing), false, 'not retried every minute');
   t.mock.timers.tick(RETRY_DELAY_MS);
-  assert.equal(
-    await pollDevice(fresh, device, { client: fakeClient(), config }),
-    true,
-    'retried after the delay',
-  );
+  const read = await pollDevice(fresh, device, { client: fakeClient(), config });
+  assert.equal(read.sessions.length, 3, 'retried after the delay');
 });
 
 test('the poller ignores an unknown device', async () => {

@@ -38,6 +38,29 @@ Dans **Découverte**, ajoutez l'appareil **Chargemap badge**. Il fournit :
 
 Une session compte dans le mois et l'année où elle a commencé. Affichez ces valeurs sur un tableau de bord, ou utilisez-les dans une scène, par exemple pour recevoir un message quand les dépenses du mois dépassent un budget.
 
+## Scènes et tableaux de bord
+
+### Déclencheurs de scène
+
+| Déclencheur                                | Quand                                                                                  | Filtre                                           | Variables                                                                            |
+| ------------------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| **Nouvelle session de recharge Chargemap** | une session apparaît dans l'historique                                                 | borne (nom exact, vide pour toutes)              | borne, énergie (kWh), coût (€), durée (minutes), début, dépenses et sessions du mois |
+| **Dépenses Chargemap du mois atteintes**   | les dépenses du mois atteignent un seuil (10, 25, 50, 75, 100, 150, 200, 300 ou 500 €) | seuil                                            | seuil atteint, dépenses, énergie et sessions du mois                                 |
+| **Connexion à Chargemap perdue**           | la connexion échoue alors qu'elle marchait (ou au démarrage)                           | cause : connexion refusée, Chargemap injoignable | cause (`auth_refused` ou `unreachable`)                                              |
+| **Connexion à Chargemap rétablie**         | la connexion remarche après une perte                                                  | aucun                                            | minutes sans connexion                                                               |
+
+Chaque seuil de dépenses se déclenche une fois par mois. Les sessions sont détectées en comparant deux lectures de l'historique : la première lecture après le démarrage sert de référence, et une session faite pendant que Gladys était arrêtée n'est pas annoncée.
+
+Exemple : « quand les dépenses du mois atteignent 50 €, m'envoyer un message avec `{{triggerEvent.data.month_cost}}` ».
+
+### Action de scène
+
+**Rafraîchir l'historique Chargemap** lit l'historique tout de suite et publie les valeurs de l'appareil. Champ **Totaux de** : mois en cours (par défaut) ou année en cours. Sorties pour les actions suivantes : sessions, énergie (kWh) et dépenses (€) de la période, puis début, borne, énergie et coût de la dernière session. Cette action ne déclenche jamais de scène elle-même : la nouvelle session éventuelle, comme une perte ou un retour de la connexion, est annoncée par la lecture automatique suivante, dans la minute. Il en va de même pour le bouton **Rafraîchir** du widget et le bouton de test.
+
+### Widget de tableau de bord
+
+Le widget **Badge Chargemap** affiche les dépenses, l'énergie et le nombre de sessions du mois (ou de l'année, selon le réglage **Totaux de**), l'état de la connexion, la dernière session (date, borne, énergie, coût, durée), un bouton **Rafraîchir** et un lien vers vos recharges sur chargemap.com.
+
 ## Limites
 
 - Chargemap ne propose pas d'API publique pour les conducteurs : l'intégration lit l'historique de votre espace utilisateur comme le fait le site. Un changement côté Chargemap peut la casser jusqu'à une mise à jour.

@@ -20,18 +20,24 @@
       "type": "section",
       "label": {
         "en": "Your Chargemap account",
-        "fr": "Votre compte Chargemap"
+        "fr": "Votre compte Chargemap",
+        "de": "Ihr Chargemap-Konto",
+        "es": "Su cuenta Chargemap"
       },
       "description": {
         "en": "Sign in with the e-mail and password of your Chargemap account (the one you use on chargemap.com or in the app). The integration reads your charge history and the spending of your Chargemap badge.",
-        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Chargemap (celui de chargemap.com ou de l'application). L'intégration lit l'historique de vos recharges et les dépenses de votre badge Chargemap."
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Chargemap (celui de chargemap.com ou de l'application). L'intégration lit l'historique de vos recharges et les dépenses de votre badge Chargemap.",
+        "de": "Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres Chargemap-Kontos an (das von chargemap.com oder der App). Die Integration liest Ihren Ladeverlauf und die Ausgaben Ihres Chargemap-Ladeausweises.",
+        "es": "Inicie sesión con el correo electrónico y la contraseña de su cuenta Chargemap (la de chargemap.com o de la aplicación). La integración lee su historial de recargas y los gastos de su tarjeta Chargemap."
       },
       "links": [
         {
           "url": "https://chargemap.com/fr-fr/user/charges",
           "label": {
             "en": "My charges on chargemap.com",
-            "fr": "Mes recharges sur chargemap.com"
+            "fr": "Mes recharges sur chargemap.com",
+            "de": "Meine Ladevorgänge auf chargemap.com",
+            "es": "Mis recargas en chargemap.com"
           }
         }
       ]
@@ -41,11 +47,15 @@
       "type": "string",
       "label": {
         "en": "E-mail",
-        "fr": "E-mail"
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
       "placeholder": {
         "en": "e.g. me@example.com",
-        "fr": "ex. moi@exemple.fr"
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
       },
       "required": true
     },
@@ -54,7 +64,9 @@
       "type": "secret",
       "label": {
         "en": "Password",
-        "fr": "Mot de passe"
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
       "required": true
     },
@@ -63,11 +75,15 @@
       "type": "number",
       "label": {
         "en": "Refresh interval (s)",
-        "fr": "Intervalle de rafraîchissement (s)"
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
       },
       "description": {
         "en": "How often the charge history is read, in seconds (15 minutes minimum).",
-        "fr": "Fréquence de lecture de l'historique des recharges, en secondes (15 minutes minimum)."
+        "fr": "Fréquence de lecture de l'historique des recharges, en secondes (15 minutes minimum).",
+        "de": "Wie oft der Ladeverlauf gelesen wird, in Sekunden (mindestens 15 Minuten).",
+        "es": "Frecuencia de lectura del historial de recargas, en segundos (15 minutos como mínimo)."
       },
       "required": false,
       "default": 3600,
@@ -80,9 +96,495 @@
       "key": "test_connection",
       "label": {
         "en": "Test the connection and refresh",
-        "fr": "Tester la connexion et rafraîchir"
+        "fr": "Tester la connexion et rafraîchir",
+        "de": "Verbindung testen und aktualisieren",
+        "es": "Probar la conexión y actualizar"
       },
       "timeout_seconds": 60
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "new_session",
+      "label": {
+        "en": "New Chargemap charging session",
+        "fr": "Nouvelle session de recharge Chargemap",
+        "de": "Neuer Chargemap-Ladevorgang",
+        "es": "Nueva sesión de recarga Chargemap"
+      },
+      "fields": [
+        {
+          "key": "station",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Station (exact name, empty for all)",
+            "fr": "Borne (nom exact, vide pour toutes)",
+            "de": "Ladestation (genauer Name, leer für alle)",
+            "es": "Estación (nombre exacto, vacío para todas)"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station",
+            "fr": "Borne",
+            "de": "Ladestation",
+            "es": "Estación"
+          }
+        },
+        {
+          "key": "energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy (kWh)",
+            "fr": "Énergie (kWh)",
+            "de": "Energie (kWh)",
+            "es": "Energía (kWh)"
+          }
+        },
+        {
+          "key": "cost",
+          "type": "number",
+          "label": {
+            "en": "Cost (€)",
+            "fr": "Coût (€)",
+            "de": "Kosten (€)",
+            "es": "Coste (€)"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (minutes)",
+            "fr": "Durée (minutes)",
+            "de": "Dauer (Minuten)",
+            "es": "Duración (minutos)"
+          }
+        },
+        {
+          "key": "started_at",
+          "type": "string",
+          "label": {
+            "en": "Start (ISO date)",
+            "fr": "Début (date ISO)",
+            "de": "Beginn (ISO-Datum)",
+            "es": "Inicio (fecha ISO)"
+          }
+        },
+        {
+          "key": "month_cost",
+          "type": "number",
+          "label": {
+            "en": "Spending this month (€)",
+            "fr": "Dépenses du mois (€)",
+            "de": "Ausgaben im Monat (€)",
+            "es": "Gasto del mes (€)"
+          }
+        },
+        {
+          "key": "month_sessions",
+          "type": "number",
+          "label": {
+            "en": "Sessions this month",
+            "fr": "Sessions du mois",
+            "de": "Ladevorgänge im Monat",
+            "es": "Sesiones del mes"
+          }
+        }
+      ]
+    },
+    {
+      "key": "monthly_spending_reached",
+      "label": {
+        "en": "Chargemap monthly spending reached",
+        "fr": "Dépenses Chargemap du mois atteintes",
+        "de": "Chargemap-Monatsausgaben erreicht",
+        "es": "Gasto mensual de Chargemap alcanzado"
+      },
+      "fields": [
+        {
+          "key": "threshold",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Spending level",
+            "fr": "Seuil de dépenses",
+            "de": "Ausgabenschwelle",
+            "es": "Umbral de gasto"
+          },
+          "options": [
+            {
+              "value": "10",
+              "label": {
+                "en": "10 €",
+                "fr": "10 €",
+                "de": "10 €",
+                "es": "10 €"
+              }
+            },
+            {
+              "value": "25",
+              "label": {
+                "en": "25 €",
+                "fr": "25 €",
+                "de": "25 €",
+                "es": "25 €"
+              }
+            },
+            {
+              "value": "50",
+              "label": {
+                "en": "50 €",
+                "fr": "50 €",
+                "de": "50 €",
+                "es": "50 €"
+              }
+            },
+            {
+              "value": "75",
+              "label": {
+                "en": "75 €",
+                "fr": "75 €",
+                "de": "75 €",
+                "es": "75 €"
+              }
+            },
+            {
+              "value": "100",
+              "label": {
+                "en": "100 €",
+                "fr": "100 €",
+                "de": "100 €",
+                "es": "100 €"
+              }
+            },
+            {
+              "value": "150",
+              "label": {
+                "en": "150 €",
+                "fr": "150 €",
+                "de": "150 €",
+                "es": "150 €"
+              }
+            },
+            {
+              "value": "200",
+              "label": {
+                "en": "200 €",
+                "fr": "200 €",
+                "de": "200 €",
+                "es": "200 €"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "en": "300 €",
+                "fr": "300 €",
+                "de": "300 €",
+                "es": "300 €"
+              }
+            },
+            {
+              "value": "500",
+              "label": {
+                "en": "500 €",
+                "fr": "500 €",
+                "de": "500 €",
+                "es": "500 €"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "threshold",
+          "type": "string",
+          "label": {
+            "en": "Level reached (€)",
+            "fr": "Seuil atteint (€)",
+            "de": "Erreichte Schwelle (€)",
+            "es": "Umbral alcanzado (€)"
+          }
+        },
+        {
+          "key": "month_cost",
+          "type": "number",
+          "label": {
+            "en": "Spending this month (€)",
+            "fr": "Dépenses du mois (€)",
+            "de": "Ausgaben im Monat (€)",
+            "es": "Gasto del mes (€)"
+          }
+        },
+        {
+          "key": "month_energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy this month (kWh)",
+            "fr": "Énergie du mois (kWh)",
+            "de": "Energie im Monat (kWh)",
+            "es": "Energía del mes (kWh)"
+          }
+        },
+        {
+          "key": "month_sessions",
+          "type": "number",
+          "label": {
+            "en": "Sessions this month",
+            "fr": "Sessions du mois",
+            "de": "Ladevorgänge im Monat",
+            "es": "Sesiones del mes"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_lost",
+      "label": {
+        "en": "Chargemap connection lost",
+        "fr": "Connexion à Chargemap perdue",
+        "de": "Verbindung zu Chargemap verloren",
+        "es": "Conexión con Chargemap perdida"
+      },
+      "fields": [
+        {
+          "key": "reason",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Reasons",
+            "fr": "Causes",
+            "de": "Ursachen",
+            "es": "Causas"
+          },
+          "options": [
+            {
+              "value": "auth_refused",
+              "label": {
+                "en": "Sign-in refused",
+                "fr": "Connexion refusée",
+                "de": "Anmeldung abgelehnt",
+                "es": "Inicio de sesión rechazado"
+              }
+            },
+            {
+              "value": "unreachable",
+              "label": {
+                "en": "Chargemap unreachable",
+                "fr": "Chargemap injoignable",
+                "de": "Chargemap nicht erreichbar",
+                "es": "Chargemap inaccesible"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "reason",
+          "type": "string",
+          "label": {
+            "en": "Reason (auth_refused or unreachable)",
+            "fr": "Cause (auth_refused ou unreachable)",
+            "de": "Ursache (auth_refused oder unreachable)",
+            "es": "Causa (auth_refused o unreachable)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_restored",
+      "label": {
+        "en": "Chargemap connection restored",
+        "fr": "Connexion à Chargemap rétablie",
+        "de": "Verbindung zu Chargemap wiederhergestellt",
+        "es": "Conexión con Chargemap restablecida"
+      },
+      "fields": [],
+      "variables": [
+        {
+          "key": "offline_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes without connection",
+            "fr": "Minutes sans connexion",
+            "de": "Minuten ohne Verbindung",
+            "es": "Minutos sin conexión"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "refresh_history",
+      "label": {
+        "en": "Refresh the Chargemap history",
+        "fr": "Rafraîchir l’historique Chargemap",
+        "de": "Chargemap-Verlauf aktualisieren",
+        "es": "Actualizar el historial de Chargemap"
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "period",
+          "type": "select",
+          "required": false,
+          "default": "month",
+          "label": {
+            "en": "Totals of",
+            "fr": "Totaux de",
+            "de": "Summen für",
+            "es": "Totales de"
+          },
+          "options": [
+            {
+              "value": "month",
+              "label": {
+                "en": "Current month",
+                "fr": "Mois en cours",
+                "de": "Laufender Monat",
+                "es": "Mes en curso"
+              }
+            },
+            {
+              "value": "year",
+              "label": {
+                "en": "Current year",
+                "fr": "Année en cours",
+                "de": "Laufendes Jahr",
+                "es": "Año en curso"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sessions",
+          "type": "number",
+          "label": {
+            "en": "Sessions of the period",
+            "fr": "Sessions de la période",
+            "de": "Ladevorgänge im Zeitraum",
+            "es": "Sesiones del periodo"
+          }
+        },
+        {
+          "key": "energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy of the period (kWh)",
+            "fr": "Énergie de la période (kWh)",
+            "de": "Energie im Zeitraum (kWh)",
+            "es": "Energía del periodo (kWh)"
+          }
+        },
+        {
+          "key": "cost",
+          "type": "number",
+          "label": {
+            "en": "Spending of the period (€)",
+            "fr": "Dépenses de la période (€)",
+            "de": "Ausgaben im Zeitraum (€)",
+            "es": "Gasto del periodo (€)"
+          }
+        },
+        {
+          "key": "last_session_started_at",
+          "type": "string",
+          "label": {
+            "en": "Last session start (ISO date)",
+            "fr": "Début de la dernière session (date ISO)",
+            "de": "Beginn des letzten Ladevorgangs (ISO-Datum)",
+            "es": "Inicio de la última sesión (fecha ISO)"
+          }
+        },
+        {
+          "key": "last_session_station",
+          "type": "string",
+          "label": {
+            "en": "Last session station",
+            "fr": "Borne de la dernière session",
+            "de": "Ladestation des letzten Ladevorgangs",
+            "es": "Estación de la última sesión"
+          }
+        },
+        {
+          "key": "last_session_energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last session energy (kWh)",
+            "fr": "Énergie de la dernière session (kWh)",
+            "de": "Energie des letzten Ladevorgangs (kWh)",
+            "es": "Energía de la última sesión (kWh)"
+          }
+        },
+        {
+          "key": "last_session_cost",
+          "type": "number",
+          "label": {
+            "en": "Last session cost (€)",
+            "fr": "Coût de la dernière session (€)",
+            "de": "Kosten des letzten Ladevorgangs (€)",
+            "es": "Coste de la última sesión (€)"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "badge_summary",
+      "label": {
+        "en": "Chargemap badge",
+        "fr": "Badge Chargemap",
+        "de": "Chargemap-Ladeausweis",
+        "es": "Tarjeta Chargemap"
+      },
+      "icon": "battery-charging",
+      "settings": [
+        {
+          "key": "period",
+          "type": "select",
+          "required": false,
+          "default": "month",
+          "label": {
+            "en": "Totals of",
+            "fr": "Totaux de",
+            "de": "Summen für",
+            "es": "Totales de"
+          },
+          "options": [
+            {
+              "value": "month",
+              "label": {
+                "en": "Current month",
+                "fr": "Mois en cours",
+                "de": "Laufender Monat",
+                "es": "Mes en curso"
+              }
+            },
+            {
+              "value": "year",
+              "label": {
+                "en": "Current year",
+                "fr": "Année en cours",
+                "de": "Laufendes Jahr",
+                "es": "Año en curso"
+              }
+            }
+          ]
+        }
+      ],
+      "action_timeout_seconds": 60
     }
   ]
 }

@@ -10,6 +10,10 @@ import { readFile } from 'node:fs/promises';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { registerHandlers } from '../src/app.js';
 import { DEFAULT_CONFIG, MAX_POLL_FREQUENCY, MIN_POLL_FREQUENCY } from '../src/config.js';
+import { CONNECTION_LOST_REASONS, SCENE_TRIGGERS, SPENDING_THRESHOLDS } from '../src/events.js';
+import { LANGUAGES } from '../src/i18n.js';
+import { PERIODS, SCENE_ACTIONS } from '../src/scenes.js';
+import { WIDGETS } from '../src/widgets.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -81,7 +85,6 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 });
 
 test('scene triggers, scene actions or widgets require Gladys >= 5.1.0', () => {
-  // None is declared today: the rule still applies to the first one added.
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
   if (declared.length > 0) {
     assert.ok(
@@ -91,12 +94,84 @@ test('scene triggers, scene actions or widgets require Gladys >= 5.1.0', () => {
   }
 });
 
-test('the manifest declares no scene or widget the code does not handle', () => {
-  // The code registers no onSceneAction / onWidgetGet handler and fires no
-  // scene event: declaring one would show a dead card in Gladys.
-  for (const field of CAPABILITY_FIELDS) {
-    assert.equal(keysOf(manifest[field]).length, 0, `${field} has no handler in the code`);
+test('the manifest scene triggers are the ones the code fires', () => {
+  // A declared trigger the code never fires is a dead card in the scene
+  // editor; a fired key the manifest lacks is a 404.
+  assert.deepEqual(keysOf(manifest.scene_triggers).sort(), Object.values(SCENE_TRIGGERS).sort());
+  for (const trigger of manifest.scene_triggers) {
+    assert.ok(trigger.variables?.length > 0, `trigger "${trigger.key}" exposes no variable`);
   }
+});
+
+test('the trigger options match the values the code fires', () => {
+  const field = (triggerKey, fieldKey) =>
+    manifest.scene_triggers
+      .find((t) => t.key === triggerKey)
+      .fields.find((f) => f.key === fieldKey)
+      .options.map((o) => o.value);
+  assert.deepEqual(
+    field(SCENE_TRIGGERS.MONTHLY_SPENDING_REACHED, 'threshold'),
+    SPENDING_THRESHOLDS.map(String),
+  );
+  assert.deepEqual(
+    field(SCENE_TRIGGERS.CONNECTION_LOST, 'reason'),
+    Object.values(CONNECTION_LOST_REASONS),
+  );
+});
+
+test('every manifest scene action and widget has a registered handler', async () => {
+  // The SDK acks "not implemented" for a key nobody registered.
+  const gladys = createFakeGladys();
+  registerHandlers(gladys);
+  assert.deepEqual(keysOf(manifest.scene_actions), Object.values(SCENE_ACTIONS));
+  for (const action of manifest.scene_actions) {
+    const ack = await gladys.fake.sceneAction(action.key, {});
+    assert.doesNotMatch(
+      String(ack.error ?? ''),
+      /not implemented/i,
+      `scene action "${action.key}"`,
+    );
+  }
+  assert.deepEqual(keysOf(manifest.widgets), Object.values(WIDGETS));
+  for (const widget of manifest.widgets) {
+    const ack = await gladys.fake.widgetGet(widget.key);
+    assert.equal(ack.success, true, `widget "${widget.key}"`);
+  }
+});
+
+test('the period options of the scene action and the widget are the code ones', () => {
+  const periods = Object.values(PERIODS);
+  const [action] = manifest.scene_actions;
+  const [widget] = manifest.widgets;
+  for (const field of [action.fields[0], widget.settings[0]]) {
+    assert.equal(field.key, 'period');
+    assert.deepEqual(
+      field.options.map((o) => o.value),
+      periods,
+    );
+    assert.equal(field.default, PERIODS.MONTH);
+  }
+});
+
+test('every multi-language text exists in English, French, German and Spanish', () => {
+  // A text object is recognized by its `en` key, wherever it sits (labels,
+  // descriptions, placeholders, options, sections, triggers, widgets...).
+  const missing = [];
+  const walk = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => walk(item, `${path}[${i}]`));
+    } else if (value && typeof value === 'object') {
+      if (typeof value.en === 'string') {
+        for (const lang of LANGUAGES) {
+          if (!value[lang]) missing.push(`${path}.${lang}`);
+        }
+        return;
+      }
+      for (const [key, child] of Object.entries(value)) walk(child, `${path}.${key}`);
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
 
 test('config_schema defaults stay consistent with DEFAULT_CONFIG', () => {
@@ -161,7 +236,7 @@ test('the password is a secret field', () => {
 });
 
 test('the catalog description exists in English, French, German and Spanish', () => {
-  for (const lang of ['en', 'fr', 'de', 'es']) {
+  for (const lang of LANGUAGES) {
     assert.ok(manifest.description[lang], `description.${lang} is missing`);
   }
 });

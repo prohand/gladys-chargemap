@@ -164,7 +164,8 @@ export const badge = {
 
   /**
    * Read the charge history and publish the values that changed.
-   * Resolves the summary, for the caller's logs and actions.
+   * Resolves `{ sessions, summary }`, for the scene events, the widget and
+   * the actions of the caller.
    */
   async onPoll(gladys, { client, now = new Date() }) {
     const sessions = await client.getSessions();
@@ -177,6 +178,6 @@ export const badge = {
       `${sessions.length} sessions read, ${summary.month.count} this month (${summary.month.cost} €)`,
     );
     await gladys.publishChangedStates(buildStates(gladys, summary), { heartbeat: HEARTBEAT_MS });
-    return summary;
+    return { sessions, summary };
   },
 };

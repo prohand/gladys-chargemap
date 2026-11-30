@@ -38,6 +38,29 @@ Fügen Sie unter **Erkennung** das Gerät **Chargemap badge** hinzu. Es liefert:
 
 Ein Ladevorgang zählt in dem Monat und Jahr, in dem er begonnen hat. Zeigen Sie die Werte auf einem Dashboard an oder nutzen Sie sie in einer Szene, etwa für eine Nachricht, wenn die Monatsausgaben ein Budget überschreiten.
 
+## Szenen und Dashboards
+
+### Szenen-Auslöser
+
+| Auslöser                                      | Wann                                                                                            | Filter                                                   | Variablen                                                                                           |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Neuer Chargemap-Ladevorgang**               | ein Ladevorgang erscheint im Verlauf                                                            | Ladestation (genauer Name, leer für alle)                | Ladestation, Energie (kWh), Kosten (€), Dauer (Minuten), Beginn, Ausgaben und Ladevorgänge im Monat |
+| **Chargemap-Monatsausgaben erreicht**         | die Ausgaben des Monats erreichen eine Schwelle (10, 25, 50, 75, 100, 150, 200, 300 oder 500 €) | Schwelle                                                 | erreichte Schwelle, Ausgaben, Energie und Ladevorgänge im Monat                                     |
+| **Verbindung zu Chargemap verloren**          | die Verbindung schlägt fehl, nachdem sie funktioniert hat (oder beim Start)                     | Ursache: Anmeldung abgelehnt, Chargemap nicht erreichbar | Ursache (`auth_refused` oder `unreachable`)                                                         |
+| **Verbindung zu Chargemap wiederhergestellt** | die Verbindung funktioniert nach einem Ausfall wieder                                           | keiner                                                   | Minuten ohne Verbindung                                                                             |
+
+Jede Ausgabenschwelle löst einmal pro Monat aus. Ladevorgänge werden durch den Vergleich zweier Lesungen des Verlaufs erkannt: Die erste Lesung nach einem Start dient als Referenz, und ein Ladevorgang, während Gladys gestoppt war, wird nicht gemeldet.
+
+Beispiel: „Wenn die Monatsausgaben 50 € erreichen, sende mir eine Nachricht mit `{{triggerEvent.data.month_cost}}`“.
+
+### Szenen-Aktion
+
+**Chargemap-Verlauf aktualisieren** liest den Verlauf sofort und veröffentlicht die Werte des Geräts. Feld **Summen für**: laufender Monat (Standard) oder laufendes Jahr. Ausgaben für die folgenden Aktionen: Ladevorgänge, Energie (kWh) und Ausgaben (€) des Zeitraums, dann Beginn, Ladestation, Energie und Kosten des letzten Ladevorgangs. Die Aktion startet selbst nie eine Szene: Ein neuer Ladevorgang, den sie findet, wie auch eine verlorene oder wiederhergestellte Verbindung, wird von der nächsten automatischen Lesung innerhalb einer Minute gemeldet. Dasselbe gilt für die Schaltfläche **Aktualisieren** des Widgets und die Testschaltfläche.
+
+### Dashboard-Widget
+
+Das Widget **Chargemap-Ladeausweis** zeigt die Ausgaben, die Energie und die Anzahl der Ladevorgänge im Monat (oder im Jahr, je nach Einstellung **Summen für**), den Verbindungsstatus, den letzten Ladevorgang (Datum, Ladestation, Energie, Kosten, Dauer), eine Schaltfläche **Aktualisieren** und einen Link zu Ihren Ladevorgängen auf chargemap.com.
+
 ## Einschränkungen
 
 - Chargemap bietet keine öffentliche API für Fahrer: Die Integration liest den Verlauf Ihres Benutzerbereichs wie die Website. Eine Änderung bei Chargemap kann sie bis zu einem Update unterbrechen.
