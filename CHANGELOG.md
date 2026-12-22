@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
+- Maintenance release, no functional change.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
@@ -51,7 +55,8 @@ the notes of the version's GitHub Release.
 
 - Demonstration code of the template: demo devices, Open-Meteo weather station, example scenes and widget.
 
-[Unreleased]: https://github.com/prohand/gladys-chargemap/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-chargemap/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/prohand/gladys-chargemap/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/prohand/gladys-chargemap/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/prohand/gladys-chargemap/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/prohand/gladys-chargemap/releases/tag/v1.1.0
